@@ -142,14 +142,22 @@ Routing substitution, transshipment and carrier choice are not modelled.
 ### 2.1 The 2x2 and the dashboard
 
 The dashboard is built by hand in Tableau Public from the CSVs in
-`exports/` (written by `make export`). It has four sheets:
+`exports/` (written by `make export`) and published at
+<https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk>.
+
+It has two pages, switched from a sidebar: the dashboard, and a "How to
+read" page. The How to read page says why the dashboard exists, lays out
+the four quadrant colours in the same positions as on the chart, defines
+the terms (HHI, exposure, the risky chokepoints, coast), and lists the
+caveats, the data sources and the tech stack. The dashboard page has four
+sheets:
 
 | Sheet | Source | What it shows |
 |---|---|---|
-| 2x2 | `fct_exposure_summary` | One point per HS6 code. x: `hhi`, fixed axis 0 to 10,000. y: `risk_max_exposure_200`, fixed axis 0 to 100%, labelled with `risk_max_chokepoint` |
+| 2x2 | `fct_exposure_summary` | One point per HS6 code. x: `hhi`, fixed axis 0 to 10,000. y: `risk_max_exposure_200`, fixed axis 0 to 100%, axis titled "Exposure to riskiest chokepoint (modelled)", labelled with `risk_max_chokepoint` |
 | Top suppliers | `fct_supplier_share` | Top 10 partners by share for the selected canonical product and year |
 | HHI trend | `fct_concentration` | HHI for the selected canonical product, every year 2018 to 2025 |
-| Chokepoints | `fct_exposure` | Top 10 chokepoints at 200km with exposure of at least 1%, the risk set coloured apart from the rest, titled "do not add these up" |
+| Chokepoints | `fct_exposure` | Top 10 chokepoints at 200km with exposure of at least 1%, the risk set coloured apart from the rest (blue), subtitled "Only blue chokepoints count toward the main chart." and noting that routes cross several, so the bars do not add up |
 
 Controls are Tableau parameters, not filters, so one control drives all
 four sheets: Product, Year (default 2025), Coast (default national), HHI
@@ -157,8 +165,10 @@ line (default 4,000) and Exposure line (default 25%). Weighting is fixed
 to `export_share` on the dashboard; `vessel_count` is a sensitivity
 reported in section 3.2, not a control.
 
-**Axes.** HHI line at 4,000 is the European Commission (2021) concentration
-criterion (HHI 0.4). `effective_suppliers` (10,000 / HHI) is in the
+**Axes.** The 2x2 carries two HHI lines: a fixed EU concern line at
+4,000, the European Commission (2021) concentration criterion (HHI 0.4),
+and a movable custom HHI line driven by the HHI line parameter (default
+4,000). Quadrants are assigned against the custom line. `effective_suppliers` (10,000 / HHI) is in the
 tooltip. The y-axis is the largest single-chokepoint exposure at 200km
 over the risk set in `data/reference/manual/chokepoint_risk_set.csv`
 (Suez, Bab el-Mandeb, Panama, Hormuz, Taiwan Strait, each with its

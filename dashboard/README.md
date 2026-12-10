@@ -1,12 +1,30 @@
 # Dashboard
 
-The Tableau Public workbook (`.twbx`) and dashboard screenshots land in
-this folder once the dashboard is published. The workbook is built by
-hand from the four CSVs in [`exports/`](../exports/) (written by
-`make export`); sheets, parameters, axes and quadrant rules are
-documented in
+Live on Tableau Public:
+<https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk>
+
+`supply_chain_risk.twbx` is the packaged workbook (opens in Tableau
+Public or Desktop). It is built by hand from the four CSVs in
+[`exports/`](../exports/) (written by `make export`); sheets, parameters,
+axes and quadrant rules are documented in
 [`docs/07_assumptions_limitations.md`](../docs/07_assumptions_limitations.md)
 §2.1.
+
+## Pages
+
+A sidebar on every page switches between the two.
+
+- **Dashboard**: the 2x2 (supplier concentration against exposure to the
+  riskiest chokepoint, one dot per import), top suppliers, HHI over time
+  and chokepoints for the selected product. Product, Year, Coast, HHI
+  line and Exposure line controls across the top.
+- **How to read**: why the dashboard exists, a colour key laid out in the
+  same positions as the chart's four zones, terms, caveats, data sources
+  and tech stack.
+
+![Dashboard page, 2025, rare earth metals selected](dashboard_main.png)
+
+![How to read page](dashboard_how_to_read.png)
 
 ## Logic that lives in Tableau, not dbt
 

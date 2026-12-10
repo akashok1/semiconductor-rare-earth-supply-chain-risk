@@ -16,6 +16,8 @@ permanent magnets. It scores every HS6 code on two axes:
 Concentration is a measurement. Exposure is a model. The dashboard and
 every doc label them that way.
 
+[![The dashboard in 2025, with rare earth metals (280530) selected](dashboard/dashboard_main.png)](https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk)
+
 **Terms**
 
 - **HHI**: a 0-10,000 supplier concentration score; 10,000 means one
@@ -30,8 +32,8 @@ every doc label them that way.
   is not assigned.
 - **Canonical product**: a product tracked across the 2022 HS code split.
 
-**Dashboard:** _Tableau Public link pending_ ·
-**Screenshots:** _pending, in [`dashboard/`](dashboard/)_
+**Dashboard:** [live on Tableau Public](https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk) ·
+**Screenshots and workbook:** [`dashboard/`](dashboard/)
 
 ## Built with
 
@@ -107,18 +109,21 @@ Read these with their caveats:
 
 ## The dashboard
 
-Built by hand in Tableau Public from the four CSVs in `exports/`.
+[Live on Tableau Public](https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk), built by hand from the four CSVs in
+`exports/`. Two pages, switched from the sidebar: the dashboard, and a
+"How to read" page (why it exists, a colour key laid out like the chart,
+terms, caveats, data and tech stack).
 
 | Sheet | Source | Shows |
 |---|---|---|
-| 2x2 | `fct_exposure_summary` | One point per HS6 code. x: HHI, fixed 0-10,000. y: largest exposure to one risky chokepoint, fixed 0-100% |
+| 2x2 | `fct_exposure_summary` | One point per HS6 code. x: HHI, fixed 0-10,000. y: "Exposure to riskiest chokepoint (modelled)", fixed 0-100%. A fixed EU concern line at HHI 4,000 plus a movable custom HHI line |
 | Top suppliers | `fct_supplier_share` | Top 10 partner countries for the canonical product |
 | HHI trend | `fct_concentration` | HHI for every year 2018-2025 |
-| Chokepoints | `fct_exposure` | Top 10 chokepoints at 200km with exposure of at least 1%, the risk set (the five chokepoints with a documented disruption) coloured apart from the rest, titled "do not add these up" |
+| Chokepoints | `fct_exposure` | Top 10 chokepoints at 200km with exposure of at least 1%, the risk set (the five chokepoints with a documented disruption) coloured apart from the rest, subtitled "Only blue chokepoints count toward the main chart." |
 
 Five parameters drive all four sheets: Product, Year (default 2025),
-Coast (default national), HHI line (default 4,000) and Exposure line
-(default 25%).
+Coast (default national, shown as "US average"), custom HHI line
+(default 4,000) and Exposure line (default 25%).
 
 - **HHI line.** 4,000 is the European Commission (2021) *Strategic
   dependencies and capacities* criterion (HHI 0.4), not the DOJ/FTC

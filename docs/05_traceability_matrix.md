@@ -47,7 +47,7 @@ Schema-test shorthand: `unique(...)` is the generic
 |---|---|---|---|---|---|---|---|---|
 | BR-07 | Exposure per code x chokepoint, zeros published | FR-02, FR-13, FR-22 | `fct_exposure` | `unique(hs6_code, year, chokepoint_id, threshold_km, weighting, dest_coast)`; `not_null` on `exposure`; `assert_exposure_within_vessel_coverage`; `assert_national_exposure_within_coast_coverage` | UAT-09 | Chokepoints | Met | 172,032 rows = every code-year x 28 chokepoints x 4 thresholds x 2 weightings x 4 coasts, zeros included. The dashboard shows 200km rows of 1% or more |
 | BR-08 | Computed routing, committed as inspectable data | FR-03, FR-10, FR-11, FR-12 | `ingest/routing.py` -> `generated/routes.csv`, `generated/routing_matrix.csv`; `stg_routes`, `stg_routing_matrix`, `int_route_crossings`, `int_port_weights`, `int_country_crossing_share` | `assert_weighted_ports_routed_to_every_coast`; `assert_port_weights_sum_to_one`; `assert_crossing_share_between_0_and_1`; `assert_chokepoint_risk_set_matched` | None | None (reference data) | Met | Matrix is 1,253 ports x 3 coasts x 28 chokepoints, distance only. Thresholds are applied in dbt (`crossing_thresholds_km`), not stored in the file |
-| BR-09 | Exposure stated as modelled, naming what it ignores | FR-08, FR-13, FR-18 | Labelling only | None | None | 2x2 y-axis label: "Largest exposure to one risky chokepoint (modelled)" | Met in workbook, published pending | Also stated in README "What this cannot support", `docs/07` §2 and §3.1. "One representative port per country" is retired: every container port is weighted |
+| BR-09 | Exposure stated as modelled, naming what it ignores | FR-08, FR-13, FR-18 | Labelling only | None | None | 2x2 y-axis label: "Exposure to riskiest chokepoint (modelled)" | Met | Published: [Tableau Public](https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk). Also stated in README "What this cannot support", `docs/07` §2 and §3.1. "One representative port per country" is retired: every container port is weighted |
 | BR-10 | Exposure ranking at 50, 100, 200, 300km | FR-12, FR-14, FR-19 | `fct_exposure.threshold_km`; `fct_exposure_summary.risk_exposure_100`, `risk_exposure_300` | `not_null` on the band columns | UAT-06 | Quadrant calc: "Distance sensitive" | Met | Reframed as quadrant change at the exposure line between 100 and 300km (`docs/07` §3.2): none in 2025; 10 west-coast Taiwan Strait points 2018-2024. A full rank-order comparison is not published |
 | BR-11 | View exposure for a single chokepoint | FR-22 | `fct_exposure` | As BR-07 | UAT-09 | Chokepoints (top 10 at 200km, 1% or more) | Partial | No chokepoint filter over all 28. Chokepoints under 1% are in the mart and CSV, not on the dashboard |
 
@@ -75,7 +75,7 @@ Schema-test shorthand: `unique(...)` is the generic
 
 | BR | Requirement (short) | FR | Model | dbt tests | UAT case | Dashboard element | Status | Notes |
 |---|---|---|---|---|---|---|---|---|
-| BR-22 | Public dashboard, no login | FR-15, FR-16 | `exports/*.csv` via `ingest/export.py` | None | UAT-13, UAT-14 | Tableau Public workbook | Pending | Built by hand; link is a placeholder in the README |
+| BR-22 | Public dashboard, no login | FR-15, FR-16 | `exports/*.csv` via `ingest/export.py` | None | UAT-13, UAT-14 | Tableau Public workbook | Met | Published: [Tableau Public](https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk); workbook and screenshots in `dashboard/` |
 | BR-23 | Excel scenario workbook | None | None | None | None | None | Not built | D-10 |
 | BR-24 | Single landing view answering the decision, vessel coverage beside exposure, codes not blended | FR-14, FR-16, FR-17, FR-18, FR-19, FR-23 | `fct_exposure_summary` | `unique(hs6_code, year, weighting, dest_coast)`; `assert_exposure_summary_covers_coast_shares`; `not_null` on `risk_max_exposure_200`, `risk_max_chokepoint` | UAT-01, UAT-02, UAT-03, UAT-04, UAT-11 | 2x2 with quadrant labels: Buffer stock + second supplier, Qualify second supplier, Hold buffer stock, Monitor, Distance sensitive | Met | One point per HS6 code; `vessel_coverage` is on every row for the tooltip |
 | BR-25 | Interactive tool to vary the proximity threshold | None | None | None | None | None | Not built | Could-have. The 100-300km band stands in for it |
@@ -103,7 +103,7 @@ Schema-test shorthand: `unique(...)` is the generic
 
 | Status | Count | BRs |
 |---|---|---|
-| Met | 17 | 01, 02, 03, 04, 05, 06, 07, 08, 10, 12, 20, 21, 24, 28, 29, 31, 34 |
+| Met | 19 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 12, 20, 21, 22, 24, 28, 29, 31, 34 |
 | Partial | 6 | 11, 13, 26, 30, 32, 33 |
-| Pending | 2 | 09 (met in workbook, published pending), 22 (public URL) |
+| Pending | 0 | |
 | Not built | 9 | 14, 15, 16, 17, 18, 19, 23, 25, 27 |
