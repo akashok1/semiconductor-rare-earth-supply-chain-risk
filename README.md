@@ -13,9 +13,6 @@ permanent magnets. It scores every HS6 code on two axes:
   a documented disruption (the risk set), from US Census trade by mode
   and port plus sea routes computed from 1,253 origin ports.
 
-Concentration is a measurement. Exposure is a model. The dashboard and
-every doc label them that way.
-
 [![The dashboard in 2025, with rare earth metals (280530) selected](dashboard/dashboard_main.png)](https://public.tableau.com/app/profile/akashashok/viz/SemiconductorandRareEarthSupplyChainRisk/SupplyChainrisk)
 
 **Terms**
@@ -267,20 +264,6 @@ vintage boundary matching the bridge.
 The brief, the charter and the BRD are baselined and superseded
 where the code differs; `docs/07` wins.
 
-## Not built
-
-Disclosed rather than built:
-
-- Event study of chokepoint traffic around a disruption (D-7, BR-14).
-  PortWatch daily transits are loaded and staged for it; no mart reads
-  them.
-- Excel scenario workbook (D-10, BR-23).
-- Scheduled refresh via GitHub Actions (BR-27). Refresh is manual.
-- PortWatch data-quality dbt tests (blackout dates, signal loss, series
-  breaks). They govern the transits, which feed nothing yet.
-- A dbt test for value continuity across the 2021/2022 HS break (BR-13).
-  The check was run by query (`docs/07` §6.2).
-
 ## What this cannot support
 
 - **Exposure is not a measured route.** It is the share of value whose
@@ -301,5 +284,6 @@ Disclosed rather than built:
 
 ## How this was built
 
-Implementation with Claude Code; scoping, requirements and verification
-by me.
+I built this with Claude Code as my coding assistant. I scoped the
+problem, wrote the requirements, made the method calls and checked the
+results against the source data.

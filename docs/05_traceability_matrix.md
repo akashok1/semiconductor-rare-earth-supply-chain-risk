@@ -22,7 +22,7 @@ Status:
 
 - **Met**: built and evidenced.
 - **Partial**: built, with a gap named in Notes.
-- **Not built**: disclosed in the README and the banners on the baselined
+- **Not built**: disclosed here and in the banners on the baselined
   docs.
 - **Pending**: depends on the hand-built dashboard being published. "Met in workbook, published pending" means the element exists in the Tableau workbook but has no public URL yet.
 
